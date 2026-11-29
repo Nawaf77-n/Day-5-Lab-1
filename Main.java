@@ -151,6 +151,7 @@ Reverse word: fasd
          */
 
         System.out.println("Enter a word: ");
+        String pre_rev1 = input.nextLine(); //dummy
         String pre_rev = input.nextLine();
         int length = pre_rev.length() - 1;
 
@@ -169,7 +170,7 @@ Enter a number:
 The number is Even
          */
 
-        System.out.println("Enter a number to check if it's even or odd");
+        System.out.println("\nEnter a number to check if it's even or odd");
         int number_even_odd = input.nextInt();
 
         if (number_even_odd % 2 == 0) {
@@ -206,6 +207,7 @@ a
          */
 
         System.out.println("Input a string: ");
+        String string_input1 = input.nextLine();
         String string_input = input.nextLine();
         System.out.println("Input a number: ");
         int num_char = input.nextInt();
@@ -249,16 +251,18 @@ Expected Output
         int num1_comp = input.nextInt();
         System.out.println("Input second integer: ");
         int num2_comp = input.nextInt();
-
+                                                        //not a nested if
         if (num1_comp != num2_comp) {
             System.out.println(num1_comp + " != " + num2_comp);
-            if (num1_comp < num2_comp) {
-                System.out.println(num1_comp + " < " + num2_comp);
-                if (num1_comp <= num2_comp) {
-                    System.out.println(num1_comp + " <= " + num2_comp);
-                }
-            }
         }
+        if (num1_comp < num2_comp) {
+            System.out.println(num1_comp + " < " + num2_comp);
+        }
+        if (num1_comp <= num2_comp) {
+            System.out.println(num1_comp + " <= " + num2_comp);
+        }
+
+
 
 
         /*
@@ -268,11 +272,13 @@ Input seconds: 86399
 23:59:59
          */
 
-        System.out.println("Enter seconds to convert them to hours, minutes and seconds. ");        //*****
+        System.out.println("Enter seconds to convert them to hours, minutes and seconds. ");        //*
         int total_seconds = input.nextInt();
-        int hours = total_seconds / 3600;
-        int minutes = (total_seconds / 60) / 24;
-        int seconds = (total_seconds / 60) / 24;
+
+        int hours = total_seconds / 60;
+        int minutes = hours % 60;
+        int seconds = total_seconds % 60;
+        hours /= 60;
 
         System.out.println(hours + ":" + minutes + ":" + seconds);
 
@@ -374,7 +380,20 @@ For example, if the input is 12345, the output should be 54321
          */
 
         System.out.println("Enter a number: ");
-        int num_before_reverse = input.nextInt();           //*****
+        int num_before_reverse = input.nextInt();           //**
+
+        int after_reverse = 0;
+
+        while (num_before_reverse != 0) {
+            after_reverse = after_reverse * 10 + num_before_reverse % 10;
+            num_before_reverse /=  10;
+        }
+
+        System.out.println("The reverse number is: " + after_reverse);
+
+
+
+
 
         /*
         17 - Write a program to enter the numbers till the user wants and at the end the
@@ -387,12 +406,32 @@ the large number : 9
 the small number : -1
          */
 
-        for (int i = 0; i <= 100; i++) {                                    //*****
+        int number_l_s = 0;                                 //**
+        int largest;
+        int smallest;
+        char choice;
+        largest = number_l_s;
+        smallest = number_l_s;
+
+        do {
             System.out.println("Enter a number: ");
-            int entered_number = input.nextInt();
+            number_l_s = input.nextInt();
 
-        }
+            if (number_l_s > largest) {
+                largest = number_l_s;
+            }
+            if (number_l_s < smallest) {
+                smallest = number_l_s;
+            }
 
+            System.out.println("Do you want to continue? Enter 'y' or 'n'");
+            choice = input.next().charAt(0);
+        } while (choice == 'y' || choice == 'Y');
+
+        System.out.println("The large number = " + largest);
+        System.out.println("The smallest number = " + smallest);
+        
+        input.nextLine();
 
         /*
         18 - Determine and print the number of times the character ‘a’ appears in the input
@@ -402,24 +441,18 @@ Java bootcamp
 Output: Number of a's: 3
          */
 
-        System.out.println("Enter an input: ");                 //*****
-        String character_a = input.nextLine();
+        System.out.println("Enter an input: ");                 //***** missed question *****
+        String character_a = input.nextLine().toLowerCase();
 
+        int numbers_of_a = 0;
 
-        int numbersOfA = 0;
-        int length_input1 = character_a.length() - 1;
-
-        for (int i = 0; i <= character_a.length() -1; i++) {
-            System.out.println(character_a.substring(i));
-            if (character_a.contains("a")) {
-                numbersOfA +=1;
+        for (int i = 0; i <= character_a.length() - 1; i++) {
+            if (character_a.charAt(i) == 'a' ) {
+                numbers_of_a += 1;
             }
         }
 
-        System.out.println(numbersOfA);                               //Doesn't work
-
-
-
+        System.out.println("Number of a's: " + numbers_of_a);
 
 
     }
